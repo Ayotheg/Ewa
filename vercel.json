@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/tts/(.*)",
+      "destination": "/api/tts?path=$1"
+    }
+  ]
+}
