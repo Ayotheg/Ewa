@@ -7,6 +7,7 @@ const ROOT = __dirname;
 const ENV_PATH = path.join(ROOT, '.env');
 const YARNGPT_BASE = 'https://api.yarngpt.ai';
 const DEFAULT_PORT = Number(process.env.PORT || 5173);
+const HOST = process.env.HOST || '0.0.0.0';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -20,7 +21,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-const BLOCKED_STATIC = new Set(['.env', '.env.example', '.gitignore', 'server.js']);
+const BLOCKED_STATIC = new Set(['.env', '.env.example', '.gitignore', 'server.js', 'package.json', 'voice.env']);
 
 const PREFERRED_FEMALE_NAMES = [
   'idera',
@@ -629,6 +630,10 @@ const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url || '/', 'http://127.0.0.1');
   const pathname = urlObj.pathname;
 
+  if (req.method === 'GET' && pathname === '/health') {
+    return sendJson(res, 200, { ok: true });
+  }
+
   if (req.method === 'GET' && pathname === '/api/tts/config') {
     return sendJson(res, 200, {
       configured: Boolean(getServerApiKey()),
@@ -678,15 +683,15 @@ const server = http.createServer((req, res) => {
 });
 
 server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    server.listen(0, '127.0.0.1', () => {
-      console.log('READY http://127.0.0.1:' + server.address().port);
+  if (err.code === 'EADDRINUSE' && !process.env.PORT) {
+    server.listen(0, HOST, () => {
+      console.log('READY http://localhost:' + server.address().port);
     });
   } else {
     throw err;
   }
 });
 
-server.listen(DEFAULT_PORT, '127.0.0.1', () => {
-  console.log('READY http://127.0.0.1:' + server.address().port);
+server.listen(DEFAULT_PORT, HOST, () => {
+  console.log('READY http://localhost:' + server.address().port);
 });
