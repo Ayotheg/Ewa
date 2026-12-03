@@ -1,45 +1,49 @@
 :root {
   --font-brand: 'Ojuju', sans-serif;
-  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-satoshi: 'Satoshi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-satoshi: 'Satoshi', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --ink: #26131E;
-  --ink-secondary: #6E5664;
-  --ink-muted: #9D8694;
+  /* Supporting: Charcoal */
+  --ink: #261E22;
+  --ink-secondary: #5E5258;
+  --ink-muted: #8E8087;
 
-  --pink: #F23D7E;
-  --pink-bright: #FF5C97;
-  --pink-hover: #E02C6D;
-  --pink-lip: #BD1955;
-  --pink-soft: #FFEAF2;
-  --pink-border: #F8C4D8;
+  /* Primary: Coral Pink */
+  --pink: #F45B78;
+  --pink-bright: #FF738D;
+  --pink-hover: #E54A68;
+  --pink-lip: #CC3956;
+  --pink-soft: #FFF0F3;
+  --pink-border: #F7C8D2;
 
-  --gold: #FFB800;
-  --gold-lip: #D49300;
-  --gold-soft: #FFF7D6;
-  --gold-ink: #946200;
+  /* Semantic Accents (harmonised, restrained) */
+  --gold: #F2AD24;
+  --gold-lip: #C98B14;
+  --gold-soft: #FFF7E2;
+  --gold-ink: #8C5E08;
 
-  --mint: #24C96B;
-  --mint-lip: #169C4F;
-  --mint-soft: #E6FAEE;
-  --mint-border: #B2ECC9;
-  --mint-ink: #11733A;
+  --mint: #2BB673;
+  --mint-lip: #1D9159;
+  --mint-soft: #EAF9F1;
+  --mint-border: #BCEAD1;
+  --mint-ink: #166E43;
 
-  --flame: #FF7828;
-  --flame-soft: #FFF0E3;
-  --flame-ink: #CC4E09;
+  --flame: #F57C42;
+  --flame-soft: #FFF1E8;
+  --flame-ink: #B84D1D;
 
-  --bg: #FFFFFF;
-  --bg-page: #FFF7FA;
-  --card-border: #F2D8E4;
-  --card-lip: #E9C7D7;
-  --surface-neutral: #F9EDF3;
-  --surface-hover: #F3DFE9;
+  /* Supporting: Warm White & Warm Stone */
+  --bg: #FFFDFB;
+  --bg-page: #FAF5F0;
+  --card-border: #EAE0DB;
+  --card-lip: #DDD0C9;
+  --surface-neutral: #F3EAE5;
+  --surface-hover: #EBE0DA;
 
-  --amber-bg: #FFF4D9;
-  --amber-border: #F4D896;
-  --amber-ink: #9A6100;
+  --amber-bg: #FFF6E0;
+  --amber-border: #F2D89E;
+  --amber-ink: #8F5D08;
 }
 
 *,
@@ -104,36 +108,31 @@ input:focus-visible {
 }
 
 /* =========================================================
-   Pink Magic Bubble Mascot SVG Animations
+   Glow Forms — Minimal 2D Flat Vector Mascot Animations
    ========================================================= */
 .bubble-mascot {
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 12px 24px rgba(233, 45, 114, 0.24));
+  filter: none;
 }
 
 .bubble-mascot.is-mini {
-  filter: drop-shadow(0 6px 12px rgba(233, 45, 114, 0.2));
+  filter: none;
 }
 
 .bubble-mascot .bb-float {
-  transform-origin: 100px 100px;
-  animation: bbFloat 3.4s ease-in-out infinite;
-}
-
-.bubble-mascot .bb-shadow {
-  transform-origin: 100px 186px;
-  animation: bbShadow 3.4s ease-in-out infinite;
+  transform-origin: 80px 88px;
+  animation: bbFloat 3.8s ease-in-out infinite;
 }
 
 .bubble-mascot .bb-body {
-  transform-origin: 100px 100px;
+  transform-origin: 80px 92px;
 }
 
 .bubble-mascot .bb-eye {
   transform-origin: center;
   transform-box: fill-box;
-  animation: bbBlink 4.6s ease-in-out infinite;
+  animation: bbBlink 4.8s ease-in-out infinite;
 }
 
 .bubble-mascot .bb-eyes-happy,
@@ -151,7 +150,7 @@ input:focus-visible {
 
 /* Speaking state */
 .bubble-mascot.is-speaking .bb-body {
-  animation: bbSquish 0.55s ease-in-out infinite;
+  animation: bbSquish 0.58s ease-in-out infinite;
 }
 
 .bubble-mascot.is-speaking .bb-mouth-smile {
@@ -160,13 +159,14 @@ input:focus-visible {
 
 .bubble-mascot.is-speaking .bb-mouth-talk {
   display: inline;
-  transform-origin: 100px 130px;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: bbTalk 0.28s ease-in-out infinite alternate;
 }
 
 /* Listening state */
 .bubble-mascot.is-listening .bb-float {
-  animation: bbListenBounce 1.2s ease-in-out infinite;
+  animation: bbListenBounce 1.3s ease-in-out infinite;
 }
 
 .bubble-mascot.is-listening .bb-mouth-smile {
@@ -177,9 +177,9 @@ input:focus-visible {
   display: inline;
 }
 
-/* Thinking state */
+/* Thinking / Scanning state */
 .bubble-mascot.is-thinking .bb-pupil {
-  transform: translate(2.5px, -3px);
+  transform: translate(2.5px, -2px);
   transition: transform 0.2s ease;
 }
 
@@ -191,9 +191,9 @@ input:focus-visible {
   display: inline;
 }
 
-/* Happy state */
+/* Happy / Celebration state */
 .bubble-mascot.is-happy .bb-float {
-  animation: bbHappyJump 1.4s ease-in-out infinite;
+  animation: bbHappyJump 1.6s ease-in-out infinite;
 }
 
 .bubble-mascot.is-happy .bb-eyes-open,
@@ -206,7 +206,7 @@ input:focus-visible {
   display: inline;
 }
 
-/* Sleepy state */
+/* Sleepy / Rest state */
 .bubble-mascot.is-sleepy .bb-eyes-open {
   display: none;
 }
@@ -215,16 +215,14 @@ input:focus-visible {
   display: inline;
 }
 
-/* Floating golden sparkles */
+/* Minimal flat coral accents */
 .bubble-mascot .bb-sparkle {
   transform-box: fill-box;
   transform-origin: center;
-  animation: bbTwinkle 2.6s ease-in-out infinite;
+  animation: bbTwinkle 3s ease-in-out infinite;
 }
 
-.bubble-mascot .sp-2 { animation-delay: 0.6s; }
-.bubble-mascot .sp-3 { animation-delay: 1.2s; }
-.bubble-mascot .sp-4 { animation-delay: 1.8s; }
+.bubble-mascot .sp-2 { animation-delay: 0.7s; }
 
 /* =========================================================
    Duolingo Tactile 3D Buttons & Utilities
@@ -4253,4 +4251,252 @@ input:focus-visible {
   background: var(--pink-soft);
   color: var(--pink);
   font-weight: 700;
+}
+
+/* =========================================================================
+   BRAND CREATIVE DIRECTION LAYER
+   Coral pink (#F45B78) · Warm white (#FAF5F0 / #FFFDFB) · Charcoal (#261E22)
+   Minimal, structured, trustworthy UI + flat 2D Glow Forms mascot stages.
+   ========================================================================= */
+:root {
+  --line: #EAE0DB;
+  --line-lip: #D9CCC5;
+  --glass-bg: rgba(255, 253, 251, 0.78);
+  --glass-border: rgba(234, 224, 219, 0.9);
+  --glass-shadow: 0 8px 28px rgba(38, 30, 34, 0.08), 0 1px 4px rgba(38, 30, 34, 0.04);
+}
+
+/* Warm white surfaces & flat coral splash */
+.app-root[data-screen='splash'],
+.app-root[data-screen='auth_welcome'],
+.app-root[data-screen='auth_form'] {
+  background: var(--bg-page);
+}
+
+.splash-screen {
+  background: var(--pink);
+}
+
+.splash-screen.is-leaving {
+  background: var(--bg-page);
+}
+
+.splash-mascot .bubble-mascot {
+  filter: none;
+}
+
+.splash-wordmark {
+  color: #FFFBF7;
+}
+
+/* Auth screens: clean warm-white ground + flat coral split panel */
+.auth-screen {
+  background: var(--bg-page);
+}
+
+.auth-brand-panel {
+  background: var(--pink);
+}
+
+.auth-brand-panel::after {
+  display: none;
+}
+
+.auth-brand-quote {
+  color: #FFFBF7;
+  max-width: 320px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.auth-brand-sub {
+  margin: -10px 0 0;
+  max-width: 300px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 251, 247, 0.88);
+}
+
+/* Soft flat warm-stone stages so warm-white Glow Forms pop cleanly with zero shadows */
+.auth-hero-mascot {
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background: #F2E7E4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.auth-sparkle {
+  opacity: 0.85;
+  background: var(--pink);
+}
+
+.auth-sparkle.s2 {
+  background: #F7C8D2;
+}
+
+.companion-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  background: #F2E7E4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.analyzing-visual {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background: #F2E7E4;
+  margin: 0 auto 16px;
+}
+
+.celebration-mascot {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #F2E7E4;
+  margin: 0 auto 12px;
+  align-items: center;
+}
+
+.sheet-icon {
+  background: #F2E7E4;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+/* Minimal, structured, trustworthy cards & inputs */
+.companion-bubble.duo-speech,
+.analyzing-card,
+.celebration-card,
+.home-card,
+.dash-card,
+.ai-panel {
+  background: var(--bg);
+  border-color: var(--card-border);
+}
+
+.companion-bubble.duo-speech {
+  box-shadow: 0 3px 0 var(--card-lip);
+}
+
+.companion-bubble.duo-speech::before {
+  background: var(--bg);
+  border-color: var(--card-border);
+}
+
+.analyzing-card,
+.celebration-card {
+  box-shadow: 0 4px 0 var(--card-lip);
+}
+
+.scan-mini-badge {
+  border-color: var(--bg);
+  box-shadow: 0 4px 12px rgba(38, 30, 34, 0.12);
+}
+
+.auth-input {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.auth-input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-soft);
+}
+
+.auth-legal {
+  color: var(--ink-muted);
+}
+
+/* Tactile flat Coral Pink buttons (clean solid fill, no glossy neon gradients) */
+.duo-btn.primary {
+  background: var(--pink);
+  color: #FFFBF7;
+  box-shadow: 0 4px 0 var(--pink-lip);
+}
+
+.duo-btn.primary:hover:not(:disabled) {
+  background: var(--pink-hover);
+}
+
+.duo-btn.ghost {
+  background: var(--bg);
+  border-color: var(--line);
+  box-shadow: 0 4px 0 var(--line-lip);
+  color: var(--ink);
+}
+
+.duo-btn.ghost:hover:not(:disabled) {
+  background: var(--surface-neutral);
+}
+
+.duo-btn.streak-commit-btn {
+  background: var(--pink);
+  box-shadow: 0 4px 0 var(--pink-lip);
+}
+
+/* Harmonise Pixie Voice Screen & Glass Nav to Coral Pink + Warm White */
+.pixie-screen {
+  background: linear-gradient(180deg, #FFFBF7 0%, #FFF3F5 50%, #FDE6EB 100%);
+}
+
+.pixie-orb {
+  background: radial-gradient(circle at 50% 55%, #FFDCE3 0%, #FF93A8 55%, #F45B78 100%);
+  box-shadow:
+    0 24px 64px rgba(244, 91, 120, 0.28),
+    0 8px 24px rgba(244, 91, 120, 0.18),
+    inset 0 -18px 44px rgba(204, 57, 86, 0.28),
+    inset 0 16px 36px rgba(255, 251, 247, 0.65);
+}
+
+.pl.b2 {
+  background: radial-gradient(circle, #F45B78 0%, rgba(244, 91, 120, 0) 65%);
+}
+
+.pl.b3 {
+  background: radial-gradient(circle, #FFD2DC 0%, rgba(255, 210, 220, 0) 65%);
+}
+
+.pl.b4 {
+  background: radial-gradient(circle, #FFF5F7 0%, rgba(255, 245, 247, 0) 65%);
+}
+
+.pixie-ring {
+  border-color: rgba(244, 91, 120, 0.24);
+}
+
+.glass-nav-indicator {
+  background: rgba(244, 91, 120, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(244, 91, 120, 0.08);
+}
+
+.glass-nav .mobile-tab-btn {
+  color: var(--ink-muted);
+}
+
+.ai-fab {
+  background: var(--bg);
+  border: 2px solid var(--card-border);
+  box-shadow: 0 4px 0 var(--card-lip);
+}
+
+.ai-fab .bubble-mascot {
+  background: #F2E7E4;
+  border-radius: 50%;
+  padding: 2px;
 }

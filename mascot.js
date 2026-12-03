@@ -53,121 +53,137 @@
   }
 
   /**
-   * Ewà's pink magic bubble mascot.
-   * state: 'idle' | 'speaking' | 'listening' | 'thinking' | 'happy' | 'sleepy'
-   * The face parts are toggled with CSS classes (see .bubble-mascot in styles.css).
+   * Ewà's Glow Forms — Minimal 2D Flat Vector Mascot Family.
+   * Characters: 'iri' (Drop) | 'puff' (Foam Cloud) | 'sola' (Sun Arch) | 'kora' (Scan Pebble)
+   * States: 'idle' | 'speaking' | 'listening' | 'thinking' | 'happy' | 'sleepy'
+   * Surfaces: 'light' (warm-white card/page) | 'pink' (coral-pink splash/panel) | 'dark' (charcoal modal)
+   *
+   * Strict guidelines: clean solid flat vector fills, zero gradients, zero heavy shadows,
+   * predominantly warm white (#FFFBF7), coral pink accents (#F45B78 / #FFD6DF on pink),
+   * and tiny charcoal facial features (#261E22).
    */
-  function renderBubbleMascot(state, size, extraClass) {
+  function renderGlowForm(character, state, size, extraClass, surface) {
+    var ch = character || 'iri';
     var st = state || 'idle';
-    var s = size || 200;
-    var body = nextId('bbBody');
-    var rim = nextId('bbRim');
-    var gloss = nextId('bbGloss');
-    var cheek = nextId('bbCheek');
-    var star = nextId('bbStar');
+    var s = size || 160;
+    var surf = surface || 'light';
 
-    function sparkle(x, y, r, cls) {
-      return (
-        '<path class="bb-sparkle ' + (cls || '') + '" d="M' + x + ' ' + (y - r) +
-        ' Q' + (x + r * 0.18) + ' ' + (y - r * 0.18) + ' ' + (x + r) + ' ' + y +
-        ' Q' + (x + r * 0.18) + ' ' + (y + r * 0.18) + ' ' + x + ' ' + (y + r) +
-        ' Q' + (x - r * 0.18) + ' ' + (y + r * 0.18) + ' ' + (x - r) + ' ' + y +
-        ' Q' + (x - r * 0.18) + ' ' + (y - r * 0.18) + ' ' + x + ' ' + (y - r) + ' Z" fill="url(#' + star + ')"/>'
-      );
+    var WARM_WHITE = '#FFFBF7';
+    var CORAL = surf === 'pink' ? '#FFD6DF' : '#F45B78';
+    var CHARCOAL = '#261E22';
+    var EDGE = surf === 'light' ? ' stroke="#E7DAD5" stroke-width="2" stroke-linejoin="round"' : '';
+
+    var bodyMarkup = '';
+    var accentMarkup = '';
+    var cx = 80;
+    var cy = 96;
+    var ariaLabel = 'Ìrì, Ewà skincare companion';
+
+    if (ch === 'puff') {
+      ariaLabel = 'Puff, Ewà daily routine companion';
+      cy = 96;
+      // Single unified smooth 3-lobe foam cloud path (clean vector edge, no overlapping stroke seams)
+      bodyMarkup =
+        '<path d="M54 128 C39 128 28 116 28 100 C28 86 38 75 51 73 C53 56 65 44 80 44 C95 44 107 56 109 73 C122 75 132 86 132 100 C132 116 121 128 106 128 Z" fill="' + WARM_WHITE + '"' + EDGE + '/>';
+      accentMarkup =
+        '<g class="gf-accent">' +
+          '<circle class="bb-sparkle sp-1" cx="119" cy="54" r="8.5" fill="' + CORAL + '"/>' +
+          '<circle class="bb-sparkle sp-2" cx="131" cy="40" r="4.2" fill="' + CORAL + '"/>' +
+        '</g>';
+    } else if (ch === 'sola') {
+      ariaLabel = 'Sola, Ewà streak and protection companion';
+      cy = 96;
+      bodyMarkup =
+        '<path d="M40 130 V86 C40 60 58 44 80 44 C102 44 120 60 120 86 V130 C120 136 115 140 108 140 H52 C45 140 40 136 40 130 Z" fill="' + WARM_WHITE + '"' + EDGE + '/>';
+      accentMarkup =
+        '<g class="gf-accent">' +
+          '<path d="M56 32 Q80 19 104 32" stroke="' + CORAL + '" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+          '<circle class="bb-sparkle sp-1" cx="80" cy="16" r="4" fill="' + CORAL + '"/>' +
+        '</g>';
+    } else if (ch === 'kora') {
+      ariaLabel = 'Kora, Ewà skin assessment and product scan companion';
+      cy = 96;
+      bodyMarkup =
+        '<path d="M35 98 C35 64 55 46 82 46 C111 46 126 67 126 96 C126 124 106 140 79 140 C51 140 35 124 35 98 Z" fill="' + WARM_WHITE + '"' + EDGE + '/>';
+      accentMarkup =
+        '<g class="gf-accent">' +
+          '<circle class="bb-sparkle sp-1" cx="116" cy="54" r="11" fill="' + CORAL + '"/>' +
+          '<circle cx="116" cy="54" r="4.5" fill="' + WARM_WHITE + '"/>' +
+        '</g>';
+    } else {
+      // 'iri' — Lead organic dewdrop + 4-point coral sparkle
+      ariaLabel = 'Ìrì, Ewà skincare companion';
+      cy = 102;
+      bodyMarkup =
+        '<path d="M80 38 C94 56 122 78 122 104 C122 128 104 142 80 142 C56 142 38 128 38 104 C38 78 66 56 80 38 Z" fill="' + WARM_WHITE + '"' + EDGE + '/>';
+      accentMarkup =
+        '<g class="gf-accent">' +
+          '<path class="bb-sparkle sp-1" d="M80 10 Q82.5 18.5 91 21 Q82.5 23.5 80 32 Q77.5 23.5 69 21 Q77.5 18.5 80 10 Z" fill="' + CORAL + '"/>' +
+        '</g>';
     }
 
+    var spread = 14;
+    var faceMarkup =
+      // Open tiny charcoal dot eyes (idle / speaking / listening / thinking)
+      '<g class="bb-eyes-open">' +
+        '<g class="bb-eye">' +
+          '<circle class="bb-pupil" cx="' + (cx - spread) + '" cy="' + cy + '" r="3.9" fill="' + CHARCOAL + '"/>' +
+        '</g>' +
+        '<g class="bb-eye">' +
+          '<circle class="bb-pupil" cx="' + (cx + spread) + '" cy="' + cy + '" r="3.9" fill="' + CHARCOAL + '"/>' +
+        '</g>' +
+      '</g>' +
+
+      // Happy minimalist arc eyes
+      '<g class="bb-eyes-happy">' +
+        '<path d="M' + (cx - spread - 5) + ' ' + (cy + 1) + ' Q' + (cx - spread) + ' ' + (cy - 5) + ' ' + (cx - spread + 5) + ' ' + (cy + 1) + '" stroke="' + CHARCOAL + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+        '<path d="M' + (cx + spread - 5) + ' ' + (cy + 1) + ' Q' + (cx + spread) + ' ' + (cy - 5) + ' ' + (cx + spread + 5) + ' ' + (cy + 1) + '" stroke="' + CHARCOAL + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+      '</g>' +
+
+      // Sleepy / resting minimalist eyes
+      '<g class="bb-eyes-sleepy">' +
+        '<path d="M' + (cx - spread - 5) + ' ' + cy + ' Q' + (cx - spread) + ' ' + (cy + 4) + ' ' + (cx - spread + 5) + ' ' + cy + '" stroke="' + CHARCOAL + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+        '<path d="M' + (cx + spread - 5) + ' ' + cy + ' Q' + (cx + spread) + ' ' + (cy + 4) + ' ' + (cx + spread + 5) + ' ' + cy + '" stroke="' + CHARCOAL + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+      '</g>' +
+
+      // Minimalist charcoal mouths
+      '<path class="bb-mouth-smile" d="M' + (cx - 7) + ' ' + (cy + 10) + ' Q' + cx + ' ' + (cy + 16) + ' ' + (cx + 7) + ' ' + (cy + 10) + '" stroke="' + CHARCOAL + '" stroke-width="3.1" stroke-linecap="round" fill="none"/>' +
+      '<g class="bb-mouth-talk">' +
+        '<ellipse cx="' + cx + '" cy="' + (cy + 12) + '" rx="5.5" ry="4.5" fill="' + CHARCOAL + '"/>' +
+      '</g>' +
+      '<circle class="bb-mouth-o" cx="' + cx + '" cy="' + (cy + 11) + '" r="3.2" fill="' + CHARCOAL + '"/>' +
+      '<path class="bb-mouth-grin" d="M' + (cx - 9) + ' ' + (cy + 9) + ' Q' + cx + ' ' + (cy + 19) + ' ' + (cx + 9) + ' ' + (cy + 9) + '" stroke="' + CHARCOAL + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+
+    var classes = 'bubble-mascot glow-form gf-' + ch + ' is-' + st + ' on-' + surf + (extraClass ? ' ' + extraClass : '');
+
     return (
-      '<svg class="bubble-mascot is-' + st + (extraClass ? ' ' + extraClass : '') + '" width="' + s + '" height="' + s + '" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ewà, the pink magic bubble">' +
-        '<defs>' +
-          '<radialGradient id="' + body + '" cx="38%" cy="30%" r="78%">' +
-            '<stop offset="0%" stop-color="#FFC2DA"/>' +
-            '<stop offset="45%" stop-color="#FF6FA3"/>' +
-            '<stop offset="100%" stop-color="#D81F63"/>' +
-          '</radialGradient>' +
-          '<radialGradient id="' + rim + '" cx="50%" cy="50%" r="50%">' +
-            '<stop offset="78%" stop-color="#FFFFFF" stop-opacity="0"/>' +
-            '<stop offset="100%" stop-color="#FFE1EE" stop-opacity="0.85"/>' +
-          '</radialGradient>' +
-          '<linearGradient id="' + gloss + '" x1="60" y1="40" x2="96" y2="86" gradientUnits="userSpaceOnUse">' +
-            '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>' +
-            '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
-          '</linearGradient>' +
-          '<radialGradient id="' + cheek + '" cx="50%" cy="50%" r="50%">' +
-            '<stop offset="0%" stop-color="#FF3D7F" stop-opacity="0.75"/>' +
-            '<stop offset="100%" stop-color="#FF3D7F" stop-opacity="0"/>' +
-          '</radialGradient>' +
-          '<linearGradient id="' + star + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#FFE38A"/>' +
-            '<stop offset="100%" stop-color="#FFB13D"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-
-        '<ellipse class="bb-shadow" cx="100" cy="186" rx="50" ry="7" fill="#B0124E" opacity="0.16"/>' +
-
+      '<svg class="' + classes + '" width="' + s + '" height="' + s + '" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + ariaLabel + '">' +
         '<g class="bb-float">' +
           '<g class="bb-body">' +
-            '<path d="M100 22 C146 22 178 56 178 100 C178 146 146 176 100 176 C54 176 22 146 22 100 C22 56 54 22 100 22 Z" fill="url(#' + body + ')"/>' +
-            '<path d="M100 22 C146 22 178 56 178 100 C178 146 146 176 100 176 C54 176 22 146 22 100 C22 56 54 22 100 22 Z" fill="url(#' + rim + ')"/>' +
-            '<ellipse cx="72" cy="58" rx="26" ry="14" transform="rotate(-28 72 58)" fill="url(#' + gloss + ')"/>' +
-            '<circle cx="52" cy="84" r="5" fill="#FFFFFF" opacity="0.7"/>' +
-            '<circle cx="146" cy="142" r="3" fill="#FFFFFF" opacity="0.45"/>' +
+            bodyMarkup +
           '</g>' +
-
-          // Cheeks
-          '<ellipse cx="58" cy="118" rx="15" ry="9" fill="url(#' + cheek + ')"/>' +
-          '<ellipse cx="142" cy="118" rx="15" ry="9" fill="url(#' + cheek + ')"/>' +
-
-          // Open eyes (idle / speaking / listening / thinking)
-          '<g class="bb-eyes-open">' +
-            '<g class="bb-eye">' +
-              '<ellipse cx="76" cy="96" rx="13" ry="16" fill="#FFFFFF"/>' +
-              '<ellipse class="bb-pupil" cx="78" cy="99" rx="8" ry="10" fill="#2A0F1C"/>' +
-              '<circle class="bb-pupil" cx="81" cy="94" r="3" fill="#FFFFFF"/>' +
-            '</g>' +
-            '<g class="bb-eye">' +
-              '<ellipse cx="124" cy="96" rx="13" ry="16" fill="#FFFFFF"/>' +
-              '<ellipse class="bb-pupil" cx="126" cy="99" rx="8" ry="10" fill="#2A0F1C"/>' +
-              '<circle class="bb-pupil" cx="129" cy="94" r="3" fill="#FFFFFF"/>' +
-            '</g>' +
-          '</g>' +
-
-          // Happy eyes ^ ^
-          '<g class="bb-eyes-happy">' +
-            '<path d="M63 100 Q76 84 89 100" stroke="#2A0F1C" stroke-width="6" stroke-linecap="round"/>' +
-            '<path d="M111 100 Q124 84 137 100" stroke="#2A0F1C" stroke-width="6" stroke-linecap="round"/>' +
-          '</g>' +
-
-          // Sleepy eyes – –
-          '<g class="bb-eyes-sleepy">' +
-            '<path d="M64 98 Q76 106 88 98" stroke="#2A0F1C" stroke-width="5" stroke-linecap="round"/>' +
-            '<path d="M112 98 Q124 106 136 98" stroke="#2A0F1C" stroke-width="5" stroke-linecap="round"/>' +
-          '</g>' +
-
-          // Mouths
-          '<path class="bb-mouth-smile" d="M86 124 Q100 138 114 124" stroke="#2A0F1C" stroke-width="5" stroke-linecap="round"/>' +
-          '<g class="bb-mouth-talk">' +
-            '<ellipse cx="100" cy="130" rx="11" ry="9" fill="#5A0F2C"/>' +
-            '<ellipse cx="100" cy="134" rx="6" ry="3.5" fill="#FF7FAA"/>' +
-          '</g>' +
-          '<path class="bb-mouth-o" d="M100 122 m-6 6 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="#5A0F2C"/>' +
-          '<path class="bb-mouth-grin" d="M82 122 Q100 146 118 122 Z" fill="#5A0F2C" stroke="#2A0F1C" stroke-width="3" stroke-linejoin="round"/>' +
+          faceMarkup +
+          accentMarkup +
         '</g>' +
-
-        // Floating magic sparkles
-        sparkle(170, 34, 11, 'sp-1') +
-        sparkle(28, 46, 7, 'sp-2') +
-        sparkle(182, 120, 6, 'sp-3') +
-        sparkle(18, 150, 8, 'sp-4') +
       '</svg>'
     );
   }
 
   /**
-   * Small version of the bubble mascot for companions, chat headers & FAB.
+   * Backward-compatible entry point used across app.js.
+   * Defaults to 'iri' on 'light' surface unless character/surface are provided.
+   */
+  function renderBubbleMascot(state, size, extraClass, character, surface) {
+    return renderGlowForm(character || 'iri', state, size, extraClass, surface || 'light');
+  }
+
+  /**
+   * Small Glow Forms companion mapped by context mood.
    */
   function renderMiniMascot(mood, size) {
-    var map = { fact: 'idle', camera: 'listening', budget: 'happy', celebrate: 'happy' };
-    return renderBubbleMascot(map[mood] || 'idle', size || 48, 'is-mini');
+    var stateMap = { fact: 'idle', camera: 'listening', budget: 'happy', celebrate: 'happy', routine: 'idle' };
+    var charMap = { fact: 'iri', camera: 'kora', budget: 'sola', celebrate: 'iri', routine: 'puff' };
+    return renderGlowForm(charMap[mood] || 'iri', stateMap[mood] || 'idle', size || 48, 'is-mini', 'light');
   }
 
   /**
@@ -504,6 +520,7 @@
     renderHeroIllustration: renderHeroIllustration,
     renderMiniMascot: renderMiniMascot,
     renderBubbleMascot: renderBubbleMascot,
+    renderGlowForm: renderGlowForm,
     renderBreatheOrb: renderBreatheOrb,
     renderStreakFlame: renderStreakFlame,
     getZoneDemoPhoto: getZoneDemoPhoto,

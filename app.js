@@ -1220,7 +1220,7 @@
   function renderSplash() {
     return (
       '<section class="splash-screen" data-action="splash-skip" aria-label="Ewà">' +
-        '<div class="splash-mascot">' + Mascot.renderBubbleMascot('happy', 150) + '</div>' +
+        '<div class="splash-mascot">' + Mascot.renderGlowForm('iri', 'happy', 156, '', 'pink') + '</div>' +
         '<span class="splash-wordmark ewa-wordmark">ewà</span>' +
       '</section>'
     );
@@ -1233,18 +1233,19 @@
       '<section class="auth-screen auth-welcome" aria-label="Welcome to Ewà">' +
         '<div class="auth-brand-panel" aria-hidden="true">' +
           '<div class="auth-brand-inner">' +
-            Mascot.renderBubbleMascot('happy', 190) +
-            '<p class="auth-brand-quote">“Ewà” means beauty in Yoruba.</p>' +
+            Mascot.renderGlowForm('iri', 'happy', 188, '', 'pink') +
+            '<p class="auth-brand-quote">Skincare shouldn’t be confusing.</p>' +
+            '<p class="auth-brand-sub">Everyone deserves to understand their skin. “Ewà” means beauty in Yoruba.</p>' +
           '</div>' +
         '</div>' +
         '<div class="auth-main">' +
           '<div class="auth-welcome-hero">' +
             '<div class="auth-hero-mascot">' +
               '<span class="auth-sparkle s1"></span><span class="auth-sparkle s2"></span><span class="auth-sparkle s3"></span>' +
-              Mascot.renderBubbleMascot('happy', 168) +
+              Mascot.renderGlowForm('iri', 'happy', 148, '', 'light') +
             '</div>' +
-            '<h1 class="auth-title">Skincare that’s<br/>actually easy.</h1>' +
-            '<p class="auth-sub">Learn your skin in 2 minutes. Build a simple routine. Keep your glow streak going.</p>' +
+            '<h1 class="auth-title">Skincare shouldn’t<br/>be confusing.</h1>' +
+            '<p class="auth-sub">Everyone deserves to understand their skin. Learn yours in 2 minutes and build a simple routine that sticks.</p>' +
           '</div>' +
           '<div class="auth-actions">' +
             '<button type="button" class="duo-btn primary" data-action="auth-go" data-mode="signup">Get started</button>' +
@@ -1262,8 +1263,9 @@
       '<section class="auth-screen auth-form-screen" aria-label="' + (isSignup ? 'Create your account' : 'Log in') + '">' +
         '<div class="auth-brand-panel" aria-hidden="true">' +
           '<div class="auth-brand-inner">' +
-            Mascot.renderBubbleMascot('idle', 190) +
+            Mascot.renderGlowForm('sola', 'idle', 188, '', 'pink') +
             '<p class="auth-brand-quote">Your skin. Your pace. Your glow.</p>' +
+            '<p class="auth-brand-sub">Simple daily steps tailored for your skin type and budget.</p>' +
           '</div>' +
         '</div>' +
         '<div class="auth-main">' +
@@ -1778,6 +1780,12 @@
     var showSkip = q.type === 'zones' || q.type === 'product_scan';
     var skipLabel = q.type === 'zones' ? 'Skip face photos for now' : 'Skip product scan for now';
     var bubbleMood = valid ? 'happy' : q.mood === 'camera' ? 'listening' : 'idle';
+    var quizCharacter =
+      q.type === 'zones' || q.type === 'product_scan'
+        ? 'kora'
+        : q.id === 'budget'
+        ? 'sola'
+        : 'iri';
     var contextChip =
       state.answers.skinFeel && Data.SKIN_META[state.answers.skinFeel]
         ? escapeHtml(userName) + ' · ' + Data.SKIN_META[state.answers.skinFeel].label + ' skin'
@@ -1805,7 +1813,7 @@
             '</div>' +
 
             '<div class="mascot-companion duo-companion" data-step="' + state.stepIndex + '">' +
-              '<span class="companion-avatar">' + Mascot.renderBubbleMascot(bubbleMood, 64, 'is-mini') + '</span>' +
+              '<span class="companion-avatar">' + Mascot.renderGlowForm(quizCharacter, bubbleMood, 58, 'is-mini', 'light') + '</span>' +
               '<div class="companion-bubble duo-speech' + (shouldPopBubble ? ' animate-pop' : '') + '" role="note" aria-label="' + q.factLabel + '">' +
                 '<div class="companion-head">' +
                   '<span class="companion-tag">' + q.factLabel + '</span>' +
@@ -1865,7 +1873,7 @@
       '<section class="analyzing-screen" aria-label="Analyzing your skin and products">' +
         '<div class="analyzing-card">' +
           '<div class="analyzing-visual">' +
-            Mascot.renderBubbleMascot('thinking', 154) +
+            Mascot.renderGlowForm('kora', 'thinking', 134, '', 'light') +
             (previewImg
               ? '<div class="scan-mini-badge"><img src="' + previewImg + '" alt="Zone scan preview" /><span class="scan-mini-beam"></span></div>'
               : '') +
@@ -1898,7 +1906,7 @@
         '</div>' +
         '<div class="celebration-card">' +
           '<div class="celebration-mascot">' +
-            Mascot.renderBubbleMascot('happy', 176) +
+            Mascot.renderGlowForm('iri', 'happy', 146, '', 'light') +
           '</div>' +
           '<span class="celebration-kicker">Check-in complete!</span>' +
           '<h1 class="celebration-title">Your glow plan is ready, ' + escapeHtml(dash.name) + '!</h1>' +
@@ -2391,7 +2399,7 @@
               '</div>' +
 
               '<div class="mascot-companion duo-companion top-mascot-companion" aria-label="Daily skin tip">' +
-                '<span class="companion-avatar">' + Mascot.renderBubbleMascot(homeBubbleMood, 62, 'is-mini') + '</span>' +
+                '<span class="companion-avatar">' + Mascot.renderGlowForm('puff', homeBubbleMood, 58, 'is-mini', 'light') + '</span>' +
                 '<div class="companion-bubble duo-speech">' +
                   '<div class="companion-head">' +
                     '<span class="companion-tag">Daily skin tip</span>' +
@@ -2468,7 +2476,7 @@
       return (
         '<div class="modal-backdrop dark-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-label="Streak milestone">' +
           '<div class="modal-sheet streak-modal-sheet" data-stop-prop="true">' +
-            '<div class="streak-hero-emblem">' + Mascot.renderStreakFlame(86) + '</div>' +
+            '<div class="streak-hero-emblem">' + Mascot.renderGlowForm('sola', 'happy', 104, '', 'dark') + '</div>' +
             '<div class="streak-big-number">' + streakDash.calendar.streakCount + '</div>' +
             '<div class="streak-dark-card">' +
               '<p class="streak-dark-lead">A streak is born! Keep showing up gently every day to let it grow.</p>' +
@@ -2575,10 +2583,10 @@
           '<div class="modal-sheet" data-stop-prop="true">' +
             '<div class="sheet-handle" aria-hidden="true"></div>' +
             '<div class="sheet-header">' +
-              '<span class="sheet-icon">' + Mascot.renderBubbleMascot('happy', 34, 'is-mini') + '</span>' +
+              '<span class="sheet-icon">' + Mascot.renderGlowForm('iri', 'happy', 34, 'is-mini', 'light') + '</span>' +
               '<h3 class="sheet-title">' + escapeHtml(state.profile.name) + '’s Profile</h3>' +
             '</div>' +
-            '<p class="sheet-body">Chat with Ewà’s pink magic bubble anytime to redo your live voice check-in, configure YarnGPT Nigerian voice, or adjust your routine.</p>' +
+            '<p class="sheet-body">Chat with Ewà anytime to redo your live voice check-in, configure YarnGPT Nigerian voice, or adjust your routine.</p>' +
             '<div class="modal-actions-stack">' +
               '<button type="button" class="duo-btn primary sm" data-action="restart-voice">' +
                 Mascot.renderIcon('mic', 16) +
